@@ -20,7 +20,7 @@ npm install
 3. 프로젝트 루트에 `.env.local` 파일을 만들고 아래 값을 넣습니다. Upstash를 아직 연결하지 않았다면 Redis URL/TOKEN은 Vercel 대시보드의 값을 복사해 넣으면 됩니다.
 
 ```env
-APP_PASSWORD=1101
+APP_PASSWORD=
 UPSTASH_REDIS_REST_URL=여기에_URL
 UPSTASH_REDIS_REST_TOKEN=여기에_TOKEN
 ```
@@ -50,7 +50,7 @@ vercel dev
 ## 3. 환경변수 `APP_PASSWORD=1101` 설정하기
 
 1. Vercel 프로젝트의 **Settings → Environment Variables**로 이동합니다.
-2. Key에 `APP_PASSWORD`, Value에 `1101`을 입력합니다.
+2. Key에 `APP_PASSWORD`, Value에 ` `을 입력합니다.
 3. Production, Preview, Development에 모두 적용합니다.
 4. 저장한 뒤 프로젝트를 다시 배포합니다.
 
