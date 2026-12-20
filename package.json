@@ -1,0 +1,12 @@
+{
+  "name": "star-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "스타듀밸리 친구 6명 게임 일정 조율 웹",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.35.6"
+  }
+}

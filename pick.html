@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3eee3" />
+  <title>일정 선정 · 스듀 일정</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="sidebar" id="sidebar" aria-hidden="true" aria-label="메뉴">
+    <p class="sidebar-title">메뉴</p>
+    <nav class="sidebar-nav">
+      <a class="sidebar-link" href="register.html">일정 등록</a>
+      <a class="sidebar-link" href="pick.html" aria-current="page">일정 선정</a>
+      <a class="sidebar-link" id="wiki-link" href="https://ko.stardewvalleywiki.com/" target="_blank" rel="noopener noreferrer">스타듀밸리 위키</a>
+      <a class="sidebar-link" id="discord-link" href="#" target="_blank" rel="noopener noreferrer">디스코드</a>
+    </nav>
+  </aside>
+
+  <div class="app">
+    <header class="topbar">
+      <button class="icon-btn" id="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false">
+        <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <p class="banner" id="next-banner">다음 스듀 일정 아직 미정</p>
+    </header>
+
+    <main class="page">
+      <h1 class="page-title">다음 스듀 일정 선정</h1>
+      <p class="page-lead">날짜를 고른 뒤 시간대 하나를 선택하면 됩니다. 날짜 제한은 없어요.</p>
+      <div id="calendar" class="calendar"></div>
+      <section class="slot-panel" id="slot-panel" hidden>
+        <h2 id="slot-panel-title">시간대 선택</h2>
+        <div class="slot-list" id="slot-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="layer-overlay" hidden></div>
+
+  <section class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" tabindex="-1" hidden>
+    <h2 id="confirm-title">일정을 정할까요?</h2>
+    <div class="field">
+      <label for="confirm-password">비밀번호</label>
+      <input
+        class="password-input"
+        id="confirm-password"
+        type="password"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="4"
+        autocomplete="off"
+        aria-describedby="confirm-error"
+      />
+      <p class="form-error" id="confirm-error" role="alert"></p>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="confirm-cancel" type="button">안 돼요</button>
+      <button class="btn btn-primary" id="confirm-ok" type="button">좋아요</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pick.js"></script>
+</body>
+</html>
